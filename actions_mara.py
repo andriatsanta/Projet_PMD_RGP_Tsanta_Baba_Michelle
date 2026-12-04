@@ -110,13 +110,23 @@ def rally_crowd():
 
     
 def steal_equipment():
-    pass
-def steal_armored_vehicule():
-    pass
+    equipement = {
+        "armes" : ["matraque", "lanceur de grenade", "bombe lacrymogène", "taser", "pistolet"],
+        "protection" : ["bouclier", "protège nuque", "bottes", "imperméable(kktov)", "masque", "gilet par balle"],
+        "engins lourds" : ["canons à eau", "blindé", "char de combat" ]
+    }
+    # faire deviner certains mots d'une catégorie'
+
+    print("Vol réussi, + 15 XP")
+    mara_xp += 15
+
 def assists_medics():
-    pass
-def break_elysee_gate():
-    pass
-def blend_into_crowd():
+    #pile ou face
     pass
 
+def break_elysee_gate():
+    mot de passe chiffré
+
+def open_macron_room():
+    definir mot de passe
+    " for sure"
