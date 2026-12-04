@@ -30,7 +30,7 @@ def update_current_place(new_place):
 def print_stats():
     print("Nom :", name)
     print("PV :", mara_hp, "/", hp_max)
-    print("XP :", xp)
+    print("mara_xp :", mara_xp)
     print("Lieu : ", current_place)
 
 def game_over():
@@ -39,7 +39,7 @@ def game_over():
     print("Merci d'avoir joué !")
 
 def verify_game_over():
-    if hp <= 0 or xp < 0:
+    if mara_hp <= 0 or mara_xp < 0:
         game_over()
         return True
     return False
@@ -111,13 +111,13 @@ def movement_player(place):
     
     print_stats()
 
-while current_place != "L'Élysée" and hp > 0 and xp >= 0:
+while current_place != "L'Élysée" and mara_hp > 0 and mara_xp >= 0:
     movement_player(current_place)
 
 if current_place == "L'Élysée":
     print("Félicitations ! Vous avez atteint votre objectif et terminé le jeu avec succès !")   
 
-elif hp <= 0 or xp < 0:
+elif mara_hp <= 0 or mara_xp < 0:
     game_over()
 
 
