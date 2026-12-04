@@ -1,5 +1,7 @@
 mara_xp = 0
 mara_hp = 3
+name = "Mara"
+hp_max = 3
 
 def lose_hp():
     pass
