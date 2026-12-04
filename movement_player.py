@@ -1,8 +1,5 @@
-name = "Mara"
-hp = 3
-hp_max = 3
-xp = 0
 
+from score_mara import mara_xp, mara_hp, name, hp_max
 
 current_place = "Place de la République"
 
@@ -32,7 +29,7 @@ def update_current_place(new_place):
 
 def print_stats():
     print("Nom :", name)
-    print("PV :", hp, "/", hp_max)
+    print("PV :", mara_hp, "/", hp_max)
     print("XP :", xp)
     print("Lieu : ", current_place)
 
@@ -114,9 +111,9 @@ def movement_player(place):
     
     print_stats()
 
-for i in range(6):
-    if current_place != "L'Élysée" and hp > 0 and xp >= 0:
-        movement_player(current_place)
+while current_place != "L'Élysée" and hp > 0 and xp >= 0:
+    movement_player(current_place)
+
 if current_place == "L'Élysée":
     print("Félicitations ! Vous avez atteint votre objectif et terminé le jeu avec succès !")   
 
