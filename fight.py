@@ -1,6 +1,6 @@
 from random import randint
 
-
+# fonction du combat
 def fight():
     mara_hp = 30
     enemy_hp = 15
