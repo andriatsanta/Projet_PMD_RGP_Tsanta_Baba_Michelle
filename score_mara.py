@@ -24,5 +24,4 @@ def call_allies():
     print("Tu as appelé",choice)
     return choice
 
-call_allies()
 
