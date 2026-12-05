@@ -1,13 +1,28 @@
 from random import randint
 
+# les ennemis et leurs PV
+ennemis = {
+    "Agent municipal": 12,
+    "Policier national": 18,
+    "CRS": 22,
+    "Voltigeur BRAV-M": 20,
+    "Militaire": 28,
+    "Garde du palais": 30,
+    "PROST": 40,
+    "BRONTIS": 60
+}
+
+
 # fonction du combat
-def fight():
-    mara_hp = 30
-    enemy_hp = 15
+def fight(enemy_name):
+    from score_mara import mara_hp
+    enemy_hp = ennemis[enemy_name]
     choice = ""
 
+    print("Un", enemy_name, "te barre la route !")
+
     while mara_hp > 0 and enemy_hp > 0 and choice != "4":
-        print("Mara :", mara_hp, "PV | Ennemi :", enemy_hp, "PV")
+        print("Mara :", mara_hp, "PV |", enemy_name, ":", enemy_hp, "PV")
         print("1. Attaquer  2. Se soigner  3. Se défendre  4. Fuir")
         choice = input("Ton choix : ")
 
@@ -28,12 +43,13 @@ def fight():
 
         if enemy_hp > 0 and choice != "4":
             mara_hp = mara_hp - enemy_damage
-            print("L'ennemi fait", enemy_damage, "dégâts")
+            print(enemy_name, "fait", enemy_damage, "dégâts")
 
     if mara_hp <= 0:
         print("GAME OVER")
     elif enemy_hp <= 0:
-        print("Victoire !")
+        print("Victoire ! Tu as battu", enemy_name)
 
 
-fight()
+# pour tester le combat (à enlever quand on reliera tout dans le menu)
+fight("Agent municipal")
