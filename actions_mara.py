@@ -14,6 +14,8 @@ def burn_trash():
         score_mara.mara_xp -= 10
 
 
+
+
 def burn_cars():
     import score_mara 
 
@@ -24,6 +26,8 @@ def burn_cars():
     else:
         print("Ta tentative de sabotage tourne mal : tu subis des dégâts de brûlure et perds 10 XP.")
         score_mara.mara_xp -= 10
+
+
 
 
 def create_sign():
@@ -64,6 +68,7 @@ def paint_statue():
         score_mara.mara_xp -= 5
 
 
+
 def create_kktov():
     import score_mara
     print("Pour créer du kktov, tu auras besoin de récipient rempli d'excréments, de l'eau et de ...")
@@ -80,6 +85,8 @@ def create_kktov():
     else:
         print("Raté ! Du kktov plein les bottes... -5 XP !")
         score_mara.mara_xp -= 5
+
+
 
 # rally_crowd = rassemblement de foule
 def rally_crowd():
@@ -106,6 +113,7 @@ def rally_crowd():
         print("Le cortège rejette ta prise de position ! Tentative de ralliement échouée ! Tu sors de la zone et perds la partie.")
         score_mara.mara_xp = 0
         score_mara.mara_hp = 0
+
 
     
 def steal_equipment():
@@ -143,6 +151,7 @@ def steal_equipment():
         score_mara.inventory.append(object_steal)
 
 
+
 def flip_a_coin():
   from random import randint
   result = randint(1,2)
@@ -150,6 +159,7 @@ def flip_a_coin():
       return "pile"
   else:
       return "face"
+
 
 def assists_medics():
     import score_mara
@@ -167,6 +177,7 @@ def assists_medics():
         print("Raté, c'est face ! Pas de chance, tu perds 10 xp.")
 
 
+
 def break_elysee_gate():
     import score_mara
     print("Pour franchir la porte de l'Élysée, tu as besoin d'un blindé")
@@ -181,6 +192,8 @@ def break_elysee_gate():
     else:
         print("Dommage tu n'as pas réussi à casser la porte, tu te retrouves avec -30 XP!")
         score_mara.mara_xp -= 30
+
+
 
 def open_macron_room():
     print("Dernier mot de passe à trouver ! Si tu connais tes refs TikTok, ça devrait passer : c'est une expression tirée d'une ref de Macron.")
