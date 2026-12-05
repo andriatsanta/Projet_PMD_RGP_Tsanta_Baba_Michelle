@@ -107,7 +107,7 @@ def movement_player(place):
 
         else:
             print("Vous ne pouvez pas aller à cet endroit depuis", current_place)
-            print("Les endroits accessibles depuis", current_place, "sont :", carte_paris_manifestation[current_place])
+    print("Les endroits accessibles depuis", current_place, "sont :", carte_paris_manifestation[current_place])
     
     print_stats()
 
