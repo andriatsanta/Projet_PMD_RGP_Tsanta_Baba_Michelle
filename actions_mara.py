@@ -111,29 +111,26 @@ def rally_crowd():
     
 def steal_equipment():
     from score_mara import inventory, mara_xp
+    from inventory import soins, armes, protections
     print("Quel type de catégories d'objets veux-tu voler?")
-    #append inventory from score mara
-    equipement = {
-        "armes" : ["matraque", "lanceur de grenade", "bombe lacrymogène", "taser", "pistolet"],
-        "protection" : ["bouclier", "protège nuque", "bottes", "imperméable(kktov)", "masque", "gilet par balle"],
-        "engins lourds" : ["canons à eau", "blindé", "char de combat" ],
-        "soins" : ["bandage", "compresse", "sérum fy", "pansement", "antidote"]
-    }
+    print("Tu as le choix entre 'soins', 'armes' et 'protections'")
+    
     answer = input().lower()
-    while answer not in equipement.keys():
+    while answer != "soins" and answer != "armes" and answer != "protections":
         print("Tu as mal écrit, réessaie.")
         answer = input().lower()
 
-
+    print("Tu as choisi la catégorie :", answer)
     print("Devine un objet dans la catégorie que tu viens de choisir pour le voler")
     object_steal = input().lower()
+
     i = 0
-    while object_steal not in equipement[answer] and i < 5:
-        print("Malheureusement, il n'y existe pas dans la catégorie, réessaire !")
+    while object_steal not in soins.keys() and object_steal not in armes.keys() and object_steal not in  protections.keys() and i < 5:
+        print("Malheureusement, il n'y existe pas dans la catégorie, réessaie !")
         object_steal = input().lower()
         i += 1
 
-    if object_steal in equipement[answer]:
+    if object_steal in soins.keys() or object_steal in armes.keys() or object_steal in  protections.keys():
         print("Vol réussi, + 15 XP")
         print(object_steal, "rajouté dans l'inventaire")
         mara_xp += 15
