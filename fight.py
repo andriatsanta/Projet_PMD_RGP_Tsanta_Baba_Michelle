@@ -24,7 +24,50 @@ XP_enemies = {
 }
 
 
-# fonction du combat
+# Mara attaque : on enlève des PV à l'ennemi (+ bonus de sa meilleure arme)
+# renvoie les nouveaux PV de l'ennemi
+def attack(enemy_hp, inventory):
+    damage = randint(3, 6) + best_bonus(inventory, armes)
+    print("Tu fais", damage, "dégâts")
+    enemy_hp = enemy_hp - damage
+    return enemy_hp
+
+
+# l'ennemi attaque : on enlève des PV à Mara (- bonus de sa meilleure protection)
+# si Mara se défend, elle ne prend qu'1 dégât
+# renvoie les nouveaux PV de Mara
+def enemy_attack(enemy_name, mara_hp, inventory, defending):
+    damage = randint(2, 5) - best_bonus(inventory, protections)
+    if damage < 1:
+        damage = 1
+    if defending == True:
+        damage = 1
+    print(enemy_name, "fait", damage, "dégâts")
+    mara_hp = mara_hp - damage
+    return mara_hp
+
+
+# Mara se défend
+def defend():
+    print("Tu te défends")
+    return True
+
+
+# Mara fuit
+def escape():
+    print("Tu fuis !")
+
+
+# fin du combat : on dit qui a gagné
+def end_fight(enemy_name, mara_hp, enemy_hp):
+    if mara_hp <= 0:
+        print("GAME OVER")
+    elif enemy_hp <= 0:
+        print("Victoire ! Tu as battu", enemy_name)
+        print("Tu gagnes", XP_enemies[enemy_name], "XP")
+
+
+# le combat complet : il utilise toutes les fonctions du dessus
 def fight(enemy_name):
     from score_mara import mara_hp, inventory
     enemy_hp = HP_enemies[enemy_name]
@@ -37,31 +80,23 @@ def fight(enemy_name):
         print("1. Attaquer  2. Utiliser un objet  3. Se défendre  4. Fuir")
         choice = input("Ton choix : ")
 
-        enemy_damage = randint(2, 5) - best_bonus(inventory, protections)
-        if enemy_damage < 1:
-            enemy_damage = 1
+        defending = False
 
         if choice == "1":
-            damage = randint(3, 6) + best_bonus(inventory, armes)
-            enemy_hp = enemy_hp - damage
-            print("Tu fais", damage, "dégâts")
+            enemy_hp = attack(enemy_hp, inventory)
         elif choice == "2":
             mara_hp = use_item(inventory, mara_hp)
         elif choice == "3":
-            enemy_damage = 1
-            print("Tu te défends")
+            defending = defend()
         elif choice == "4":
-            print("Tu fuis !")
+            escape()
+        else:
+            print("Choix invalide")
 
         if enemy_hp > 0 and choice != "4":
-            mara_hp = mara_hp - enemy_damage
-            print(enemy_name, "fait", enemy_damage, "dégâts")
+            mara_hp = enemy_attack(enemy_name, mara_hp, inventory, defending)
 
-    if mara_hp <= 0:
-        print("GAME OVER")
-    elif enemy_hp <= 0:
-        print("Victoire ! Tu as battu", enemy_name)
-        print("Tu gagnes", XP_enemies[enemy_name], "XP")
+    end_fight(enemy_name, mara_hp, enemy_hp)
 
 
 # pour tester le combat (à enlever quand on reliera tout dans le menu)
