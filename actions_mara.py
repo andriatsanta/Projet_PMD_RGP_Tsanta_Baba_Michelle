@@ -110,23 +110,73 @@ def rally_crowd():
 
     
 def steal_equipment():
+    from score_mara import inventory, mara_xp
+    print("Quel type de catégories d'objets veux-tu voler?")
+    #append inventory from score mara
     equipement = {
         "armes" : ["matraque", "lanceur de grenade", "bombe lacrymogène", "taser", "pistolet"],
         "protection" : ["bouclier", "protège nuque", "bottes", "imperméable(kktov)", "masque", "gilet par balle"],
-        "engins lourds" : ["canons à eau", "blindé", "char de combat" ]
+        "engins lourds" : ["canons à eau", "blindé", "char de combat" ],
+        "soins" : ["bandage", "compresse", "sérum fy", "pansement", "antidote"]
     }
-    # faire deviner certains mots d'une catégorie'
+    answer = input().lower()
+    while answer not in equipement.keys():
+        print("Tu as mal écrit, réessaie.")
+        answer = input().lower()
 
-    print("Vol réussi, + 15 XP")
-    mara_xp += 15
+
+    print("Devine un objet dans la catégorie que tu viens de choisir pour le voler")
+    object_steal = input().lower()
+    i = 0
+    while object_steal not in equipement[answer] and i < 5:
+        print("Malheureusement, il n'y existe pas dans la catégorie, réessaire !")
+        object_steal = input().lower()
+        i += 1
+
+    if object_steal in equipement[answer]:
+        print("Vol réussi, + 15 XP")
+        print(object_steal, "rajouté dans l'inventaire")
+        mara_xp += 15
+        inventory.append(object_steal)
+
+
+def flip_a_coin():
+  from random import randint
+  result = randint(1,2)
+  if result == 1:
+      return "pile"
+  else:
+      return "face"
 
 def assists_medics():
-    #pile ou face
-    pass
+    from score_mara import mara_xp
+    print("Pour pouvoir aider les médics et obtenir un soin, tu dois passer par un « pile » ou « face ».")
+    print("Si le résultat sort pile, tu gagnes +20 xp ; sinon, tu perds 10 xp pour avoir tenté d'aider.")
+    flip_a_coin()
+    if flip_a_coin() == "pile":
+        mara_xp += 20
+        print("Félicitations ! C'est pile : tu reçois votre soin et gagnes +20 xp.")
+    else:
+        mara_xp -= 10
+        print("Raté, c'est face ! Pas de chance, tu perds 10 xp.")
+
 
 def break_elysee_gate():
-    mot de passe chiffré
+    from score_mara import mara_xp
+    print("Pour franchir la porte de l'Élysée, tu dois casser la porte avoir le blindé que tu as réussi à voler précédemment.")
+    print("Un tirage aléatoire va déterminer si tu parviens à casser la porte.")
+    T = (random_number(1,100))
+    if T >= 90:
+        print("Félicitations, tu as réussi à casser et tu obtiens 50 XP!")
+        mara_xp += 50
+    else:
+        print("Dommage tu n'as pas réussi à casser la porte, tu te retrouves avec -30 XP!")
+        mara_xp -= 30
 
 def open_macron_room():
-    definir mot de passe
-    " for sure"
+    print("Dernier mot de passe à trouver ! Si tu connais tes refs TikTok, ça devrait passer : c'est une expression tirée d'une ref de Macron.")
+    mdp = input().lower()
+    while mdp != "for sure":
+        print("fake, fake, fake, retry!")
+        mdp = input().lower()
+    print("Bravo, vous avez gagné le jeu. Vous avez réussi à voler la perruque de Brigitte Macron!")
