@@ -177,3 +177,5 @@ def open_macron_room():
         print("fake, fake, fake, retry!")
         mdp = input().lower()
     print("Bravo, vous avez gagné le jeu. Vous avez réussi à voler la perruque de Brigitte Macron!")
+
+open_macron_room()
