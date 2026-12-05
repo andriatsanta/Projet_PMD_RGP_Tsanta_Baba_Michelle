@@ -99,5 +99,28 @@ def fight(enemy_name):
     end_fight(enemy_name, mara_hp, enemy_hp)
 
 
-# pour tester le combat (à enlever quand on reliera tout dans le menu)
-fight("Agent municipal")
+# un combat pour chaque unité de police (à appeler dans les niveaux)
+def fight_agent_municipal():
+    fight("Agent municipal")
+
+def fight_policier_national():
+    fight("Policier national")
+
+def fight_crs():
+    fight("CRS")
+
+def fight_brav_m():
+    fight("Voltigeur BRAV-M")
+
+def fight_militaire():
+    fight("Militaire")
+
+def fight_garde_palais():
+    fight("Garde du palais")
+
+def fight_brontis():
+    fight("BRONTIS")
+
+
+# pour tester le combat : enlève le # devant la ligne
+# fight_agent_municipal()
