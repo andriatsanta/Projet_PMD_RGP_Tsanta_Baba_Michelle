@@ -1,4 +1,5 @@
 from random import randint
+from inventory import use_item, best_bonus, armes, protections
 
 # les PV de chaque ennemi
 HP_enemies = {
@@ -25,7 +26,7 @@ XP_enemies = {
 
 # fonction du combat
 def fight(enemy_name):
-    from score_mara import mara_hp
+    from score_mara import mara_hp, inventory
     enemy_hp = HP_enemies[enemy_name]
     choice = ""
 
@@ -33,18 +34,19 @@ def fight(enemy_name):
 
     while mara_hp > 0 and enemy_hp > 0 and choice != "4":
         print("Mara :", mara_hp, "PV |", enemy_name, ":", enemy_hp, "PV")
-        print("1. Attaquer  2. Se soigner  3. Se défendre  4. Fuir")
+        print("1. Attaquer  2. Utiliser un objet  3. Se défendre  4. Fuir")
         choice = input("Ton choix : ")
 
-        enemy_damage = randint(2, 5)
+        enemy_damage = randint(2, 5) - best_bonus(inventory, protections)
+        if enemy_damage < 1:
+            enemy_damage = 1
 
         if choice == "1":
-            damage = randint(3, 6)
+            damage = randint(3, 6) + best_bonus(inventory, armes)
             enemy_hp = enemy_hp - damage
             print("Tu fais", damage, "dégâts")
         elif choice == "2":
-            mara_hp = mara_hp + 10
-            print("Tu te soignes")
+            mara_hp = use_item(inventory, mara_hp)
         elif choice == "3":
             enemy_damage = 1
             print("Tu te défends")
