@@ -1,22 +1,32 @@
 from random import randint
 
-# les ennemis et leurs PV
-ennemis = {
+# les PV de chaque ennemi
+HP_enemies = {
     "Agent municipal": 12,
     "Policier national": 18,
     "CRS": 22,
     "Voltigeur BRAV-M": 20,
     "Militaire": 28,
     "Garde du palais": 30,
-    "PROST": 40,
     "BRONTIS": 60
+}
+
+# l'XP que rapporte chaque ennemi quand on le bat (valeurs du Google Doc)
+XP_enemies = {
+    "Agent municipal": 20,
+    "Policier national": 30,
+    "CRS": 40,
+    "Voltigeur BRAV-M": 50,
+    "Militaire": 80,
+    "Garde du palais": 80,
+    "BRONTIS": 150
 }
 
 
 # fonction du combat
 def fight(enemy_name):
     from score_mara import mara_hp
-    enemy_hp = ennemis[enemy_name]
+    enemy_hp = HP_enemies[enemy_name]
     choice = ""
 
     print("Un", enemy_name, "te barre la route !")
@@ -49,6 +59,7 @@ def fight(enemy_name):
         print("GAME OVER")
     elif enemy_hp <= 0:
         print("Victoire ! Tu as battu", enemy_name)
+        print("Tu gagnes", XP_enemies[enemy_name], "XP")
 
 
 # pour tester le combat (à enlever quand on reliera tout dans le menu)

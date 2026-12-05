@@ -1,17 +1,17 @@
 from random import randint
 
-# les objets de soin et combien de PV ils rendent
+
 soins = {
     "Trousse de secours": 10,
     "Soins médicaux": 15,
     "Serum-fi": 30
 }
 
-# les objets qu'on peut trouver en ramassant
+
 objets_possibles = ["Trousse de secours", "Soins médicaux", "Serum-fi"]
 
 
-# afficher le sac de Mara
+
 def print_inventory(inventory):
     if len(inventory) == 0:
         print("Ton sac est vide")
@@ -23,15 +23,14 @@ def print_inventory(inventory):
             i = i + 1
 
 
-# ramasser un objet au hasard et le mettre dans le sac
+
 def pick_up_items(inventory):
     objet = objets_possibles[randint(0, len(objets_possibles) - 1)]
     inventory.append(objet)
     print("Tu as trouvé :", objet)
 
 
-# utiliser un objet du sac : il rend des PV puis il disparaît
-# renvoie les nouveaux PV de Mara
+
 def use_item(inventory, mara_hp):
     if len(inventory) == 0:
         print("Ton sac est vide, tu ne peux rien utiliser")
