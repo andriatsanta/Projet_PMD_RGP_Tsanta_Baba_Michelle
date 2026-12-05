@@ -2,7 +2,7 @@ mara_xp = 0
 mara_hp = 30
 name = "Mara"
 hp_max = 30
-inventory = ["Trousse de secours"]
+inventory = ["trousse de secours"]
 
 Allies = {
     "Renfort" : ["Tsanta", "Michelle", "Baba", "Loïc"],
