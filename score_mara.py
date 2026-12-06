@@ -4,6 +4,7 @@ name = "Mara"
 hp_max = 30
 inventory = ["trousse de secours"]
 
+
 Allies = {
     "Renfort" : ["Tsanta", "Michelle", "Baba", "Loïc"],
     "Groupes de soutien" : ["CGT", "Gilets jaunes", "Médics"]
