@@ -1,44 +1,42 @@
 from random import randint
 
-# les soins : combien de PV ils rendent
+
 soins = {
-    "trousse de secours": 10,
-    "bandage": 5,
-    "pansement": 5,
-    "compresse": 10,
-    "antidote": 15,
-    "sérum fy": 30
+    "Trousse de secours": 10,
+    "Soins médicaux": 15,
+    "Serum-fi": 30
 }
 
-# les armes : combien de dégâts en plus quand Mara attaque
+
 armes = {
-    "matraque": 3,
-    "taser": 4,
-    "bombe lacrymogène": 4,
-    "pistolet": 5,
-    "kktov": 5,
-    "lanceur de grenade": 6
+    "Pistolet à peinture": 2,
+    "Paintball": 2,
+    "Batte": 3,
+    "Bâton de défense": 3,
+    "Bombe lacrymogène": 4,
+    "Kktov": 5,
+    "Grenade d'intervention": 6
 }
 
-# les protections : combien de dégâts en moins quand l'ennemi attaque
+
 protections = {
-    "bottes": 1,
-    "masque": 1,
-    "protège nuque": 1,
-    "imperméable(kktov)": 2,
-    "gilet par balle": 3,
-    "bouclier": 3
+    "Masque": 1,
+    "Gants renforcés": 1,
+    "Casque anti-émeute": 2,
+    "Gilet pare-coups": 2,
+    "Gilet pare-balles": 3,
+    "Bouclier anti-émeute": 3
 }
 
-# les objets clés : ils servent à débloquer des actions
-objets_cles = ["uniforme", "talkie-walkie", "canons à eau", "blindé", "char de combat"]
 
-# les objets qu'on peut trouver en ramassant
-objets_possibles = ["trousse de secours", "bandage", "compresse",
-                    "matraque", "bombe lacrymogène", "masque", "bottes"]
+objets_cles = ["Uniforme", "Talkie-walkie", "Véhicule blindé"]
 
 
-# afficher le sac de Mara
+objets_possibles = ["Trousse de secours", "Soins médicaux", "Batte",
+                    "Bombe lacrymogène", "Masque", "Casque anti-émeute"]
+
+
+
 def print_inventory(inventory):
     if len(inventory) == 0:
         print("Ton sac est vide")
@@ -50,22 +48,21 @@ def print_inventory(inventory):
             i = i + 1
 
 
-# ramasser un objet au hasard et le mettre dans le sac
+
 def pick_up_items(inventory):
     objet = objets_possibles[randint(0, len(objets_possibles) - 1)]
     inventory.append(objet)
     print("Tu as trouvé :", objet)
 
 
-# savoir si Mara a un objet dans son sac (ex : l'uniforme)
+
 def has_item(inventory, objet):
     if objet in inventory:
         return True
     return False
 
 
-# trouver le plus gros bonus parmi les objets du sac
-# (sert pour la meilleure arme et la meilleure protection)
+
 def best_bonus(inventory, table):
     bonus = 0
     i = 0
@@ -77,8 +74,7 @@ def best_bonus(inventory, table):
     return bonus
 
 
-# utiliser un objet de soin : il rend des PV puis il disparaît
-# renvoie les nouveaux PV de Mara
+
 def use_item(inventory, mara_hp):
     if len(inventory) == 0:
         print("Ton sac est vide, tu ne peux rien utiliser")
@@ -111,3 +107,5 @@ def use_item(inventory, mara_hp):
         print(objet, "est un objet clé : il sert pour certaines actions")
 
     return mara_hp
+
+#modif zero 
