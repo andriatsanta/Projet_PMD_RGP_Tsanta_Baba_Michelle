@@ -15,9 +15,9 @@ def main_menu():
 
 
 def start_game():
-    score_mara.mara_hp = 3
+    score_mara.mara_hp = 30
     score_mara.mara_xp = 0
-    score_mara.mara_hp_max = 3
+    score_mara.mara_hp_max = 30
     niveau_1()
    
 def niveau_1():
