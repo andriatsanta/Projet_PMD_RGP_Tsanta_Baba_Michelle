@@ -1,3 +1,8 @@
+from actions_mara import assists_medics, burn_cars, burn_trash, create_kktov, create_sign, paint_statue, rally_crowd, steal_equipment, break_elysee_gate, open_macron_room
+from movement_player import game_over, movement_player, print_stats, current_place
+import score_mara
+from fight import fight_agent_municipal, fight_brav_m, fight_crs, fight_policier_national, fight_brontis, fight_garde_palais, fight_militaire
+
 def main_menu():
 
     menu = { 
@@ -8,44 +13,6 @@ def main_menu():
     }
     return menu
 
-print_menu = True
-demarrer_jeu = False
-
-while print_menu:
-  menu = main_menu()
-  print("Menu principal :")
-  for key, value in menu.items():
-    print(f"{key}. {value}")
-
-  user_choice = input("Que voulez-vous faire ?").lower()
-
-  if user_choice == "1":
-    print("Le jeu commence")
-    demarrer_jeu = True
-    print_menu = False
-  elif user_choice == "2":
-    print("Game Over !")
-    print_menu = False
-  elif user_choice == "3":
-    print("Tu t'appelles Mara et tu commences à la Place de la République (Niveau 1, 3 HP, 0 XP, trousse de secours vide)")
-    print("Ton but est de rejoindre le palais de l'Élysée pour prendre la perruque de Brigitte Macron")
-    print("Tu peux te déplacer dans Paris en choisissant les lieux disponibles sur la carte. Tu peux aussi créer des pancartes, peindre des statues, voler des objets, bruler des poubelles, créer du kktov pour gagner de l'XP.")
-    print("Il y a 6 niveaux à franchir pour atteindre l'Élysée. Chaque niveau a un objectif d'XP à atteindre et un lieu à rejoindre pour passer au niveau suivant.")
-    print("Mais attention, si tu perds tous tes mara_hp, si ton mara_xp passe en négatif, si t'as pas atteint l'objectif d'XP, si tu sors de la zone ou si tu te fais arrêter par la police, c'est Game Over !")
-    print("Tu peux rajouter des alliés et des soutiens pour t'aider dans ta quête, tu peux les appeler pour t'aider à franchir les obstacles et à atteindre ton objectif")
-    print("Bonne chance, Mara !")
-  elif user_choice == "4":
-    print("Crédits : Michelle Marie Anna NGOM, Baba YATTASSAYE, Tsanta ANDRIAMBELONA")
-  else:
-    print("Choix non valide, veuillez réessayer.")
-
-main_menu()
-
-
-from actions_mara import assists_medics, burn_cars, burn_trash, create_kktov, create_sign, paint_statue, rally_crowd, steal_equipment, break_elysee_gate, open_macron_room
-from movement_player import game_over, movement_player, print_stats, current_place
-import score_mara
-from fight import fight_agent_municipal, fight_brav_m, fight_crs, fight_policier_national, fight_brontis, fight_garde_palais, fight_militaire
 
 def start_game():
     score_mara.mara_hp = 3
@@ -92,6 +59,7 @@ def niveau_1():
        
     print("Félicitations ! Tu as atteint 50 XP et tu peux maintenant passer au niveau 2.")
     movement_player(current_place)
+    niveau_2()
 
 def niveau_2():
     if score_mara.mara_hp > 0 and score_mara.mara_xp >= 50:
@@ -111,7 +79,7 @@ def niveau_2():
 
            action_choice = input("Choisis une action (1-4) : ").lower()
            if action_choice == "1":
-                fight_agent_muncipal()
+                fight_agent_municipal()
            elif action_choice == "2":
                 escape()
            elif action_choice == "3":
@@ -128,6 +96,7 @@ def niveau_2():
        
        print("Félicitations ! Tu as atteint 100 XP et tu peux maintenant passer au niveau 3.")
        movement_player(current_place)
+       niveau_3()
     else:
        game_over()
        return  
@@ -136,16 +105,10 @@ def niveau_3():
     if score_mara.mara_hp > 0 and score_mara.mara_xp >= 100:
 
         print("Danse de victoire ! Tu as réussi à obtenir 100 XP.")
-        print("Niveau 3 : Place d'Italie, Hôtel de Ville, Place de la Bourse ou Châtelet - Les Halles")
-        movement_player(current_place)
-        print("Tu es maintenant à", current_place)
+        print("Niveau 3 : ", current_place)
         print("Objectif du niveau 3 : atteindre 200 XP pour passer au niveau 4.")
 
         while score_mara.mara_xp < 200 and score_mara.mara_hp > 0 and score_mara.mara_xp >= 0:
-            if score_mara.mara_hp <= 0 or score_mara.mara_xp < 0:
-                print("Game Over ! Tu as perdu (mara_hp <= 0, mara_xp < 0, hors zone ou arrestation)")
-                game_over()
-                return
 
             print_stats()
             print("Actions disponibles : ")
@@ -154,9 +117,11 @@ def niveau_3():
             print("3. Émeutes en groupes et barrages")
     
 
-            action_choice = input("Choisis une action (1-3) : ")
+            action_choice = input("Choisis une action (1-3) : ").lower()
             if action_choice == "1":
-                pass
+                fight_policier_national()
+                if score_mara.mara_hp > 0:
+                    fight_crs()
             elif action_choice == "2":
                 assists_medics()
             elif action_choice == "3":
@@ -170,6 +135,7 @@ def niveau_3():
             return
         print("Félicitations ! Tu as atteint 200 XP et tu peux maintenant passer au niveau 4.")
         movement_player(current_place)
+        niveau_4()
     else:
         game_over()
         return
@@ -178,16 +144,10 @@ def niveau_4():
     if score_mara.mara_hp > 0 and score_mara.mara_xp >= 200:
          
         print("Danse de victoire ! Tu as réussi à obtenir 200 XP.")
-        print("Niveau 4 : Sénat, Palais de Justice, Madeleine ou Louvre-Rivoli")
-        movement_player(current_place)
-        print("Tu es maintenant à", current_place)
+        print("Niveau 4 : ", current_place)
         print("Objectif du niveau 4 : atteindre 300 XP pour passer au niveau 5.")
        
         while score_mara.mara_xp < 300 and score_mara.mara_hp > 0 and score_mara.mara_xp >= 0:
-            if score_mara.mara_hp <= 0 or score_mara.mara_xp < 0:
-                print("Game Over ! Tu as perdu (mara_hp <= 0, mara_xp < 0, hors zone ou arrestation)")
-                game_over()
-                return
  
             print_stats()
             print("Actions disponibles : ")
@@ -198,7 +158,7 @@ def niveau_4():
 
             action_choice = input("Choisis une action (1-4) : ")
             if action_choice == "1":
-                pass
+                fight_brav_m()
             elif action_choice == "2":
                 steal_equipment()
             elif action_choice == "3":
@@ -213,6 +173,7 @@ def niveau_4():
             return
         print("Félicitations ! Tu as atteint 300 XP et tu peux maintenant passer au niveau 5.")
         movement_player(current_place)
+        niveau_5()
     else:
         game_over()
         return
@@ -220,17 +181,11 @@ def niveau_4():
 def niveau_5():
     if score_mara.mara_hp > 0 and score_mara.mara_xp >= 300:
         print("Danse de victoire ! Tu as réussi à obtenir 300 XP.")
-        print("Niveau 5 : Trocadero, Assemblée Nationale, Place de la Concorde ou Tuileries.")
-        movement_player(current_place)
-        print("Tu es maintenant à", current_place)
+        print("Niveau 5 : ", current_place)
         print("Objectif du niveau 5 : atteindre 400 XP pour passer au niveau 6.")
 
         while score_mara.mara_xp < 400 and score_mara.mara_hp > 0 and score_mara.mara_xp >= 0:
-            if score_mara.mara_hp <= 0 or score_mara.mara_xp < 0:
-                print("Game Over ! Tu as perdu (mara_hp <= 0, mara_xp < 0, hors zone ou arrestation)")
-                game_over()
-                return
-
+        
             print_stats()
             print("Actions disponibles : ")
             print("1. Combattre les Militaires")
@@ -240,7 +195,7 @@ def niveau_5():
 
             action_choice = input("Choisis une action (1-4) : ")
             if action_choice == "1":
-                pass
+                fight_militaire()
             elif action_choice == "2":
                 steal_equipment()
             elif action_choice == "3":
@@ -255,6 +210,7 @@ def niveau_5():
             return
         print("Félicitations ! Tu as atteint 400 XP et tu peux maintenant passer au niveau 6.")
         movement_player(current_place)
+        niveau_6()
     else:
         game_over()
         return
@@ -262,15 +218,11 @@ def niveau_5():
 def niveau_6():
     if score_mara.mara_hp > 0 and score_mara.mara_xp >= 400:
         print("Danse de victoire ! Tu as réussi à obtenir 400 XP.")
-        print("Niveau 6 : L'Élysée")
+        print("Niveau 6 : ", current_place)
         print("Objectif du niveau 6 : atteindre 500 XP et récuperer la perruque de Brigitte Macron.")
 
         while score_mara.mara_xp < 500 and score_mara.mara_hp > 0 and score_mara.mara_xp >= 0:
-            if score_mara.mara_hp <= 0 or score_mara.mara_xp < 0:
-                print("Game Over ! Tu as perdu (mara_hp <= 0, mara_xp < 0, hors zone ou arrestation)")
-                game_over()
-                return
-
+            
             print_stats()
             print("Actions disponibles : ")
             print("1. Casser la porte de l'Élysée")
@@ -281,7 +233,7 @@ def niveau_6():
             if action_choice == "1":
                 break_elysee_gate()
             elif action_choice == "2":
-                pass
+                fight_brontis()
             elif action_choice == "3":
                 open_macron_room()
             else:
@@ -293,7 +245,35 @@ def niveau_6():
             return
         
         print("Félicitations ! Tu as atteint 500 XP, tu as finis le jeu ! BRAVOOOOOOOOO.")
-        movement_player(current_place)
     else:
         game_over()
         return
+    
+print_menu = True
+
+while print_menu:
+  menu = main_menu()
+  print("Menu principal :")
+  for key, value in menu.items():
+    print(f"{key}. {value}")
+
+  user_choice = input("Que voulez-vous faire ?").lower()
+
+  if user_choice == "1":
+    print("Le jeu commence")
+    print_menu = False
+  elif user_choice == "2":
+    print("Game Over !")
+    print_menu = False
+  elif user_choice == "3":
+    print("Tu t'appelles Mara et tu commences à la Place de la République (Niveau 1, 3 HP, 0 XP, trousse de secours vide)")
+    print("Ton but est de rejoindre le palais de l'Élysée pour prendre la perruque de Brigitte Macron")
+    print("Tu peux te déplacer dans Paris en choisissant les lieux disponibles sur la carte. Tu peux aussi créer des pancartes, peindre des statues, voler des objets, bruler des poubelles, créer du kktov pour gagner de l'XP.")
+    print("Il y a 6 niveaux à franchir pour atteindre l'Élysée. Chaque niveau a un objectif d'XP à atteindre et un lieu à rejoindre pour passer au niveau suivant.")
+    print("Mais attention, si tu perds tous tes mara_hp, si ton mara_xp passe en négatif, si t'as pas atteint l'objectif d'XP, si tu sors de la zone ou si tu te fais arrêter par la police, c'est Game Over !")
+    print("Tu peux rajouter des alliés et des soutiens pour t'aider dans ta quête, tu peux les appeler pour t'aider à franchir les obstacles et à atteindre ton objectif")
+    print("Bonne chance, Mara !")
+  elif user_choice == "4":
+    print("Crédits : Michelle Marie Anna NGOM, Baba YATTASSAYE, Tsanta ANDRIAMBELONA")
+  else:
+    print("Choix non valide, veuillez réessayer.")
