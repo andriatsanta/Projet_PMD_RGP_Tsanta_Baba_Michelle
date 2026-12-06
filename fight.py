@@ -69,7 +69,9 @@ def end_fight(enemy_name, mara_hp, enemy_hp):
 
 # le combat complet : il utilise toutes les fonctions du dessus
 def fight(enemy_name):
-    from score_mara import mara_hp, inventory
+    import score_mara
+    mara_hp = score_mara.mara_hp
+    inventory = score_mara.inventory
     enemy_hp = HP_enemies[enemy_name]
     choice = ""
 
@@ -97,6 +99,11 @@ def fight(enemy_name):
             mara_hp = enemy_attack(enemy_name, mara_hp, inventory, defending)
 
     end_fight(enemy_name, mara_hp, enemy_hp)
+
+    # on enregistre les PV de Mara et l'XP gagnée dans score_mara
+    score_mara.mara_hp = mara_hp
+    if enemy_hp <= 0:
+        score_mara.mara_xp += XP_enemies[enemy_name]
 
 
 # un combat pour chaque unité de police (à appeler dans les niveaux)
