@@ -1,7 +1,6 @@
 from random import randint
 from inventory import use_item, best_bonus, armes, protections
 
-# les PV de chaque ennemi
 HP_enemies = {
     "Agent municipal": 12,
     "Policier national": 18,
@@ -12,7 +11,6 @@ HP_enemies = {
     "BRONTIS": 60
 }
 
-# l'XP que rapporte chaque ennemi quand on le bat (valeurs du Google Doc)
 XP_enemies = {
     "Agent municipal": 20,
     "Policier national": 30,
@@ -24,8 +22,6 @@ XP_enemies = {
 }
 
 
-# Mara attaque : on enlève des PV à l'ennemi (+ bonus de sa meilleure arme)
-# renvoie les nouveaux PV de l'ennemi
 def attack(enemy_hp, inventory):
     damage = randint(3, 6) + best_bonus(inventory, armes)
     print("Tu fais", damage, "dégâts")
@@ -33,9 +29,6 @@ def attack(enemy_hp, inventory):
     return enemy_hp
 
 
-# l'ennemi attaque : on enlève des PV à Mara (- bonus de sa meilleure protection)
-# si Mara se défend, elle ne prend qu'1 dégât
-# renvoie les nouveaux PV de Mara
 def enemy_attack(enemy_name, mara_hp, inventory, defending):
     damage = randint(2, 5) - best_bonus(inventory, protections)
     if damage < 1:
@@ -47,18 +40,15 @@ def enemy_attack(enemy_name, mara_hp, inventory, defending):
     return mara_hp
 
 
-# Mara se défend
 def defend():
     print("Tu te défends")
     return True
 
 
-# Mara fuit
 def escape():
     print("Tu fuis !")
 
 
-# fin du combat : on dit qui a gagné
 def end_fight(enemy_name, mara_hp, enemy_hp):
     if mara_hp <= 0:
         print("GAME OVER")
@@ -67,7 +57,6 @@ def end_fight(enemy_name, mara_hp, enemy_hp):
         print("Tu gagnes", XP_enemies[enemy_name], "XP")
 
 
-# le combat complet : il utilise toutes les fonctions du dessus
 def fight(enemy_name):
     import score_mara
     mara_hp = score_mara.mara_hp
@@ -100,13 +89,11 @@ def fight(enemy_name):
 
     end_fight(enemy_name, mara_hp, enemy_hp)
 
-    # on enregistre les PV de Mara et l'XP gagnée dans score_mara
     score_mara.mara_hp = mara_hp
     if enemy_hp <= 0:
         score_mara.mara_xp += XP_enemies[enemy_name]
 
 
-# un combat pour chaque unité de police (à appeler dans les niveaux)
 def fight_agent_municipal():
     fight("Agent municipal")
 
