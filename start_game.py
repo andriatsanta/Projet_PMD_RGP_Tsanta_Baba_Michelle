@@ -15,9 +15,6 @@ def main_menu():
 
 
 def start_game():
-    score_mara.mara_hp = 30
-    score_mara.mara_xp = 0
-    score_mara.mara_hp_max = 30
     niveau_1()
    
 def niveau_1():
@@ -62,6 +59,7 @@ def niveau_1():
     niveau_2()
 
 def niveau_2():
+
     if score_mara.mara_hp > 0 and score_mara.mara_xp >= 50:
        print("Danse de victoire ! Tu as réussi à obtenir 50 XP.")
        print("Niveau 2 : ", current_place)
@@ -154,7 +152,7 @@ def niveau_4():
             print("1. Combattre la Brav M")
             print("2. Voler un vehicule blindé ou de l'équipement")
             print("3. Bruler des voitures")
-            print("4. Se fondre dans la masse")
+            print("4. Se ralier à la foule")
 
             action_choice = input("Choisis une action (1-4) : ")
             if action_choice == "1":
@@ -226,7 +224,7 @@ def niveau_6():
             print_stats()
             print("Actions disponibles : ")
             print("1. Casser la porte de l'Élysée")
-            print("2. Affronter les Brontis")
+            print("2. Affronter Brontis")
             print("3. Rentrer dans la chambre de Macron")
 
             action_choice = input("Choisis une action (1-3) : ")
@@ -261,12 +259,13 @@ while print_menu:
 
   if user_choice == "1":
     print("Le jeu commence")
+    start_game()
     print_menu = False
   elif user_choice == "2":
     print("Game Over !")
     print_menu = False
   elif user_choice == "3":
-    print("Tu t'appelles Mara et tu commences à la Place de la République (Niveau 1, 3 HP, 0 XP, trousse de secours vide)")
+    print("Tu t'appelles Mara et tu commences à la Place de la République (Niveau 1, 30 HP, 0 XP, trousse de secours vide)")
     print("Ton but est de rejoindre le palais de l'Élysée pour prendre la perruque de Brigitte Macron")
     print("Tu peux te déplacer dans Paris en choisissant les lieux disponibles sur la carte. Tu peux aussi créer des pancartes, peindre des statues, voler des objets, bruler des poubelles, créer du kktov pour gagner de l'XP.")
     print("Il y a 6 niveaux à franchir pour atteindre l'Élysée. Chaque niveau a un objectif d'XP à atteindre et un lieu à rejoindre pour passer au niveau suivant.")
