@@ -1,7 +1,7 @@
 from actions_mara import assists_medics, burn_cars, burn_trash, create_kktov, create_sign, paint_statue, rally_crowd, steal_equipment, break_elysee_gate, open_macron_room
 from movement_player import game_over, movement_player, print_stats, current_place
 import score_mara
-from fight import fight_agent_municipal, fight_brav_m, fight_crs, fight_policier_national, fight_brontis, fight_garde_palais, fight_militaire
+from fight import fight_agent_municipal, fight_brav_m, fight_crs, fight_policier_national, fight_brontis, fight_militaire, escape
 
 def main_menu():
 
