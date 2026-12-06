@@ -1,50 +1,51 @@
 def main_menu():
 
-   
-    "menu" = { 
+    menu = { 
     "1" : "Commencer",
     "2": "Quitter",
-    "3": "Les infos",
+    "3": "Les informations",
     "4": "Les crédits" 
     }
+    return menu
 
-menu_actif = True
+print_menu = True
+demarrer_jeu = False
 
-while menu_actif:
+while print_menu:
+  menu = main_menu()
   print("Menu principal :")
-  for key, value in main_menu.items():
+  for key, value in menu.items():
     print(f"{key}. {value}")
 
-  
-user_choice = input("Que voulez-vous faire ?").lower()
+  user_choice = input("Que voulez-vous faire ?").lower()
 
-if user_choice == "1":
-  print("Le jeu commence")
-elif user_choice == "2":
-  print("Game Over !")
-elif user_choice == "3":
-  print("Tu t'appelles Mara et tu commences à la Place de la République (Niveau 1, 3 HP, 0 XP, trousse de secours vide)")
-  print("Ton but est de rejoindre le palais de l'Élysée pour prendre la perruque de Brigitte Macron")
-  print("Tu peux te déplacer dans Paris en choisissant les lieux disponibles sur la carte. Tu peux aussi créer des pancartes, peindre des statues, voler des objets, bruler des poubelles,créer du kktov pour gagner de l'XP.")
-  print("Il y a 6 niveaux à franchir pour atteindre l'Élysée. Chaque niveau a un objectif d'XP à atteindre et un lieu à rejoindre pour passer au niveau suivant.")
-  print("Mais attention, si tu perds tous tes mara_hp, si ton mara_xp passe en négatif, si t'as pas atteint l'objectif d'XP, si tu sors de la zone ou si tu te fais arrêter par la police, c'est Game Over !")
-  print("Tu peux rajouter des alliés et des soutiens pour t'aider dans ta quête, tu peux les appeler pour t'aider à franchir les obstacles et à atteindre ton objectif")
-  print("Bonne chance, Mara !")
-elif user_choice == "4":
-  print("Crédits : Michelle Marie Anna NGOM, Baba YATTASSAYE, Tsanta ANDRIAMBELONA")
-else:
-  print("Choix non valide, veuillez réessayer.")
-  main_menu()
+  if user_choice == "1":
+    print("Le jeu commence")
+    demarrer_jeu = True
+    print_menu = False
+  elif user_choice == "2":
+    print("Game Over !")
+    print_menu = False
+  elif user_choice == "3":
+    print("Tu t'appelles Mara et tu commences à la Place de la République (Niveau 1, 3 HP, 0 XP, trousse de secours vide)")
+    print("Ton but est de rejoindre le palais de l'Élysée pour prendre la perruque de Brigitte Macron")
+    print("Tu peux te déplacer dans Paris en choisissant les lieux disponibles sur la carte. Tu peux aussi créer des pancartes, peindre des statues, voler des objets, bruler des poubelles, créer du kktov pour gagner de l'XP.")
+    print("Il y a 6 niveaux à franchir pour atteindre l'Élysée. Chaque niveau a un objectif d'XP à atteindre et un lieu à rejoindre pour passer au niveau suivant.")
+    print("Mais attention, si tu perds tous tes mara_hp, si ton mara_xp passe en négatif, si t'as pas atteint l'objectif d'XP, si tu sors de la zone ou si tu te fais arrêter par la police, c'est Game Over !")
+    print("Tu peux rajouter des alliés et des soutiens pour t'aider dans ta quête, tu peux les appeler pour t'aider à franchir les obstacles et à atteindre ton objectif")
+    print("Bonne chance, Mara !")
+  elif user_choice == "4":
+    print("Crédits : Michelle Marie Anna NGOM, Baba YATTASSAYE, Tsanta ANDRIAMBELONA")
+  else:
+    print("Choix non valide, veuillez réessayer.")
 
 main_menu()
 
 
-from actions_mara import assists_medics, burn_cars, burn_trash, create_kktov, create_sign, paint_statue, rally_crowd, steal_equipment, break_elysee_gate
-from actions_mara import open_macron_room
-from actions_mara import rally_crowd
-from score_mara import mara_hp, mara_xp, hp_max
-from movement_player import current_place, game_over, movement_player, print_stats, verify_game_over
+from actions_mara import assists_medics, burn_cars, burn_trash, create_kktov, create_sign, paint_statue, rally_crowd, steal_equipment, break_elysee_gate, open_macron_room
+from movement_player import game_over, movement_player, print_stats, current_place
 import score_mara
+from fight import fight_agent_municipal, fight_brav_m, fight_crs, fight_policier_national, fight_brontis, fight_garde_palais, fight_militaire
 
 def start_game():
     score_mara.mara_hp = 3
@@ -52,68 +53,53 @@ def start_game():
     score_mara.mara_hp_max = 3
     niveau_1()
    
-
 def niveau_1():
     print("Niveau 1 : Place de la République")
 
-    
-    if score_mara.mara_hp > 0 and score_mara.mara_xp >= 0:
-       print("L'objectif du niveau 1 est d'obtenir 50 XP et de rejoindre Bastille ou Nation pour passer au niveau 2.")
-       
+    if score_mara.mara_hp <= 0 or score_mara.mara_xp < 0:
+        game_over()
+        return
 
-       while score_mara.mara_xp < 50 and score_mara.mara_hp > 0 and score_mara.mara_xp >= 0:
-           if score_mara.mara_hp <= 0 or score_mara.mara_xp < 0:
-               print("Game Over ! Tu as perdu (mara_hp <= 0, mara_xp < 0, hors zone ou arrestation)")
-               game_over()
-               return
-           print_stats()
-           print("Actions disponibles : ")
-           print("1. Peindre une statue")
-           print("2. Bruler une poubelle")
-           print("3. Créer du kktov")
-           print("4. Se ralier à la foule")
+    print("L'objectif du niveau 1 est d'obtenir 50 XP et de rejoindre Bastille ou Nation pour passer au niveau 2.")
 
-           action_choice = input("Choisis une action (1-4) : ").lower()
 
-           if action_choice == "1":
-                paint_statue()
-           elif action_choice == "2":
-                burn_trash()
-           elif action_choice == "3":
-                create_kktov()
-           elif action_choice == "4":
-                rally_crowd()
-           else:
-                print("Choix non valide, veuillez réessayer.")
+    while score_mara.mara_xp < 50 and score_mara.mara_hp > 0 and score_mara.mara_xp >= 0:
 
-       if score_mara.mara_hp <= 0 or score_mara.mara_xp < 0:
+        print_stats()
+        print("Actions disponibles : ")
+        print("1. Peindre une statue")
+        print("2. Bruler une poubelle")
+        print("3. Créer du kktov")
+        print("4. Se ralier à la foule")
+
+        action_choice = input("Choisis une action (1-4) : ").lower()
+
+        if action_choice == "1":
+            paint_statue()
+        elif action_choice == "2":
+            burn_trash()
+        elif action_choice == "3":
+            create_kktov()
+        elif action_choice == "4":
+            rally_crowd()
+        else:
+            print("Choix non valide, veuillez réessayer.")
+
+    if score_mara.mara_hp <= 0 or score_mara.mara_xp < 0:
         print("Game Over ! Tu as perdu (mara_hp <= 0, mara_xp < 0, hors zone ou arrestation)")
         game_over()
         return
        
-       print("Félicitations ! Tu as atteint 50 XP et tu peux maintenant passer au niveau 2.")
-       movement_player(current_place)
-    else:
-       game_over()
-       return  
+    print("Félicitations ! Tu as atteint 50 XP et tu peux maintenant passer au niveau 2.")
+    movement_player(current_place)
 
 def niveau_2():
-
     if score_mara.mara_hp > 0 and score_mara.mara_xp >= 50:
-       
-     
        print("Danse de victoire ! Tu as réussi à obtenir 50 XP.")
-       print("Niveau 2 : Bastille ou Nation")
-       movement_player(current_place)
-       print("Tu es maintenant à", current_place)
+       print("Niveau 2 : ", current_place)
        print("Objectif du niveau 2 : atteindre 100 XP pour passer au niveau 3.")
 
        while score_mara.mara_xp < 100 and score_mara.mara_hp > 0 and score_mara.mara_xp >= 0:
-           if score_mara.mara_hp <= 0 or score_mara.mara_xp < 0:
-               print("Game Over ! Tu as perdu (mara_hp <= 0, mara_xp < 0, hors zone ou arrestation)")
-               game_over()
-               return
-
 
            print_stats()
            
@@ -125,9 +111,9 @@ def niveau_2():
 
            action_choice = input("Choisis une action (1-4) : ").lower()
            if action_choice == "1":
-                pass
+                fight_agent_muncipal()
            elif action_choice == "2":
-                pass
+                escape()
            elif action_choice == "3":
                 rally_crowd()
            elif action_choice == "4":
