@@ -9,8 +9,8 @@ carte_paris_manifestation = {
     "Bastille": ["Place d'Italie", "Hôtel de Ville"],
     "Nation": ["Place de la Bourse", "Châtelet - Les Halles"],
     "Place d'Italie": ["Sénat"],
-    "Hôtel de ville": ["Palais de Justice"],
-    "Place de la bourse": ["Madeleine"],
+    "Hôtel de Ville": ["Palais de Justice"],
+    "Place de la Bourse": ["Madeleine"],
     "Châtelet - Les Halles": ["Louvre - Rivoli"],
     "Sénat": ["Trocadéro"],
     "Palais de Justice": ["Assemblée Nationale"],
@@ -107,7 +107,9 @@ def movement_player(place):
 
         else:
             print("Vous ne pouvez pas aller à cet endroit depuis", current_place)
-    print("Les endroits accessibles depuis", current_place, "sont :", carte_paris_manifestation[current_place])
+    
+    if current_place in carte_paris_manifestation:
+        print("Les endroits accessibles depuis", current_place, "sont :", carte_paris_manifestation[current_place])
     
     print_stats()
 
@@ -121,5 +123,4 @@ elif mara_hp <= 0 or mara_xp < 0:
     game_over()
 
 
-movement_player("Place de la République")
 
